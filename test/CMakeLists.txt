@@ -19,17 +19,21 @@ separate_arguments(P101_PUBLIC_LINK_DIRS_LIST NATIVE_COMMAND "${P101_PUBLIC_LINK
 
 find_library(P101_ENDIAN_LIBRARY NAMES p101_endian PATHS ${P101_PUBLIC_LINK_DIRS_LIST} NO_DEFAULT_PATH)
 find_library(P101_ENV_LIBRARY NAMES p101_env PATHS ${P101_PUBLIC_LINK_DIRS_LIST} NO_DEFAULT_PATH)
+find_library(P101_ERROR_LIBRARY NAMES p101_error PATHS ${P101_PUBLIC_LINK_DIRS_LIST} NO_DEFAULT_PATH)
 if(NOT P101_ENDIAN_LIBRARY)
     find_library(P101_ENDIAN_LIBRARY NAMES p101_endian REQUIRED)
 endif()
 if(NOT P101_ENV_LIBRARY)
     find_library(P101_ENV_LIBRARY NAMES p101_env REQUIRED)
 endif()
+if(NOT P101_ERROR_LIBRARY)
+    find_library(P101_ERROR_LIBRARY NAMES p101_error REQUIRED)
+endif()
 
 foreach(test_name IN ITEMS test_endian test_native_first test_p101_first test_runtime_fallback)
     add_executable(${test_name} ${test_name}.c)
     target_include_directories(${test_name} PRIVATE ../include ${P101_PUBLIC_INCLUDE_DIRS_LIST})
-    target_link_libraries(${test_name} PRIVATE ${P101_ENDIAN_LIBRARY} ${P101_ENV_LIBRARY})
+    target_link_libraries(${test_name} PRIVATE ${P101_ENDIAN_LIBRARY} ${P101_ENV_LIBRARY} ${P101_ERROR_LIBRARY})
     add_test(NAME ${test_name} COMMAND ${test_name})
 endforeach()
 
